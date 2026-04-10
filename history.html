@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제출 이력 | 슈로더자산운용 세일즈팀</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-overlay">
+    <div class="login-box">
+      <h1 class="login-logo">SCHRODERS</h1>
+      <p class="login-subtitle">Sales Team Weekly Report</p>
+      <form id="loginForm" onsubmit="return checkPassword(event)">
+        <input type="password" id="loginPassword" class="login-input" placeholder="비밀번호를 입력하세요" autofocus>
+        <button type="submit" class="login-btn">접속</button>
+        <p id="loginError" class="login-error" style="display:none">비밀번호가 올바르지 않습니다.</p>
+      </form>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">SCHRODERS</h1>
+      <nav>
+        <a href="index.html" class="nav-link">주간보고 작성</a>
+        <a href="history.html" class="nav-link active">제출 이력</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h2>주간보고 제출 이력</h2>
+      <p class="subtitle">팀장 조회용 - Google Sheets 연동</p>
+    </div>
+
+    <div id="historyContainer">
+      <div class="loading">불러오는 중...</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Schroders Investment Management | Sales Team Weekly Report System</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadHistory);
+  </script>
+</body>
+</html>

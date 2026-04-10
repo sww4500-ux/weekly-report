@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주간업무보고서 | 슈로더자산운용 세일즈팀</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-overlay">
+    <div class="login-box">
+      <h1 class="login-logo">SCHRODERS</h1>
+      <p class="login-subtitle">Sales Team Weekly Report</p>
+      <form id="loginForm" onsubmit="return checkPassword(event)">
+        <input type="password" id="loginPassword" class="login-input" placeholder="비밀번호를 입력하세요" autofocus>
+        <button type="submit" class="login-btn">접속</button>
+        <p id="loginError" class="login-error" style="display:none">비밀번호가 올바르지 않습니다.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">SCHRODERS</h1>
+      <nav>
+        <a href="index.html" class="nav-link active">주간보고 작성</a>
+        <a href="history.html" class="nav-link">제출 이력</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h2>주간업무보고서</h2>
+      <p class="subtitle">Sales Team - Private Funds</p>
+    </div>
+
+    <form id="weeklyReportForm">
+
+      <!-- 1. 기본 정보 -->
+      <section class="card">
+        <h3 class="card-title">기본 정보</h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="author">작성자</label>
+            <input type="text" id="author" required placeholder="이름 입력">
+          </div>
+          <div class="form-group">
+            <label for="reportPeriod">보고 기간</label>
+            <input type="text" id="reportPeriod" readonly>
+          </div>
+          <div class="form-group">
+            <label for="submitDate">제출일</label>
+            <input type="text" id="submitDate" readonly>
+          </div>
+          <div class="form-group">
+            <label>제출 기한</label>
+            <input type="text" value="매주 금요일 16:00" readonly class="readonly-field">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 주간 활동 실적 -->
+      <section class="card">
+        <h3 class="card-title">1. 주간 활동 실적</h3>
+        <h4 class="section-subtitle">미팅/콜 현황</h4>
+        <div class="table-wrapper">
+          <table id="meetingTable">
+            <thead>
+              <tr>
+                <th style="width:40px">#</th>
+                <th style="width:100px">일자</th>
+                <th style="width:110px">유형</th>
+                <th>대상 기관</th>
+                <th>담당자</th>
+                <th>목적</th>
+                <th>결과/Next Step</th>
+                <th style="width:40px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-num">1</td>
+                <td><input type="date" name="m_date"></td>
+                <td>
+                  <select name="m_type">
+                    <option value="">선택</option>
+                    <option value="대면">대면</option>
+                    <option value="콜">콜</option>
+                    <option value="이메일">이메일</option>
+                    <option value="화상">화상</option>
+                  </select>
+                </td>
+                <td><input type="text" name="m_institution" placeholder="기관명"></td>
+                <td><input type="text" name="m_contact" placeholder="담당자"></td>
+                <td><input type="text" name="m_purpose" placeholder="목적"></td>
+                <td><input type="text" name="m_result" placeholder="결과"></td>
+                <td><button type="button" class="btn-remove" onclick="removeRow(this)">-</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-add" onclick="addMeetingRow()">+ 미팅/콜 추가</button>
+
+        <h4 class="section-subtitle" style="margin-top:24px">제안서/자료 작성</h4>
+        <div class="table-wrapper">
+          <table id="docTable">
+            <thead>
+              <tr>
+                <th style="width:40px">#</th>
+                <th>대상 기관</th>
+                <th>자료 유형</th>
+                <th>상태</th>
+                <th>비고</th>
+                <th style="width:40px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-num">1</td>
+                <td><input type="text" name="d_institution" placeholder="기관명"></td>
+                <td>
+                  <select name="d_type">
+                    <option value="">선택</option>
+                    <option value="제안서">제안서</option>
+                    <option value="피치북">피치북</option>
+                    <option value="DDQ">DDQ</option>
+                    <option value="RFP">RFP</option>
+                    <option value="기타">기타</option>
+                  </select>
+                </td>
+                <td>
+                  <select name="d_status">
+                    <option value="">선택</option>
+                    <option value="작성 중">작성 중</option>
+                    <option value="검토 중">검토 중</option>
+                    <option value="발송 완료">발송 완료</option>
+                  </select>
+                </td>
+                <td><input type="text" name="d_note" placeholder="비고"></td>
+                <td><button type="button" class="btn-remove" onclick="removeRow(this)">-</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-add" onclick="addDocRow()">+ 자료 추가</button>
+      </section>
+
+      <!-- 3. KPI 달성 현황 -->
+      <section class="card">
+        <h3 class="card-title">2. 주간 KPI 달성 현황</h3>
+        <div class="table-wrapper">
+          <table class="kpi-table">
+            <thead>
+              <tr>
+                <th>KPI 항목</th>
+                <th>주간 목표</th>
+                <th>금주 실적</th>
+                <th>달성률</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>고객 미팅 (대면)</td>
+                <td class="center">3건</td>
+                <td><input type="number" id="kpi_meeting" min="0" value="0" onchange="calcKPI()"></td>
+                <td class="center kpi-rate" id="rate_meeting">0%</td>
+              </tr>
+              <tr>
+                <td>고객 콜/이메일</td>
+                <td class="center">10건</td>
+                <td><input type="number" id="kpi_call" min="0" value="0" onchange="calcKPI()"></td>
+                <td class="center kpi-rate" id="rate_call">0%</td>
+              </tr>
+              <tr>
+                <td>신규 기관 접촉</td>
+                <td class="center">1~2건</td>
+                <td><input type="number" id="kpi_newContact" min="0" value="0" onchange="calcKPI()"></td>
+                <td class="center kpi-rate" id="rate_newContact">0%</td>
+              </tr>
+              <tr>
+                <td>RFP/제안서 대응</td>
+                <td class="center">-</td>
+                <td><input type="number" id="kpi_rfp" min="0" value="0" onchange="calcKPI()"></td>
+                <td class="center">-</td>
+              </tr>
+              <tr>
+                <td>파이프라인 신규 추가</td>
+                <td class="center">-</td>
+                <td><input type="number" id="kpi_pipeline" min="0" value="0" onchange="calcKPI()"></td>
+                <td class="center">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kpi-summary">
+          <span>금주 KPI 종합 달성률:</span>
+          <span class="kpi-total" id="kpi_total">0%</span>
+        </div>
+      </section>
+
+      <!-- 4. 파이프라인 현황 -->
+      <section class="card">
+        <h3 class="card-title">3. 파이프라인 현황</h3>
+        <h4 class="section-subtitle">활성 파이프라인</h4>
+        <div class="table-wrapper">
+          <table id="pipelineTable">
+            <thead>
+              <tr>
+                <th style="width:40px">#</th>
+                <th>기관명</th>
+                <th>상품/전략</th>
+                <th>예상 AUM(억)</th>
+                <th>단계</th>
+                <th>전주 대비</th>
+                <th>예상 클로징</th>
+                <th style="width:40px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-num">1</td>
+                <td><input type="text" name="p_institution" placeholder="기관명"></td>
+                <td><input type="text" name="p_product" placeholder="상품/전략"></td>
+                <td><input type="number" name="p_aum" placeholder="억 원" onchange="calcPipelineTotal()"></td>
+                <td>
+                  <select name="p_stage">
+                    <option value="">선택</option>
+                    <option value="초기접촉">초기접촉</option>
+                    <option value="관심표명">관심표명</option>
+                    <option value="제안">제안</option>
+                    <option value="실사(DD)">실사(DD)</option>
+                    <option value="내부승인">내부승인</option>
+                    <option value="계약체결">계약체결</option>
+                  </select>
+                </td>
+                <td><input type="text" name="p_change" placeholder="변동사항"></td>
+                <td><input type="month" name="p_closing"></td>
+                <td><button type="button" class="btn-remove" onclick="removeRow(this)">-</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-add" onclick="addPipelineRow()">+ 파이프라인 추가</button>
+
+        <div class="pipeline-summary">
+          <span>파이프라인 총 규모:</span>
+          <span class="pipeline-total" id="pipelineTotal">0</span>
+          <span>억 원</span>
+        </div>
+      </section>
+
+      <!-- 5. 자체 평가 -->
+      <section class="card">
+        <h3 class="card-title">4. 주간 자체 평가</h3>
+        <div class="form-group">
+          <label for="eval_good">잘된 점</label>
+          <textarea id="eval_good" rows="3" placeholder="이번 주 잘한 부분을 구체적으로 작성해 주세요"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="eval_bad">미흡한 점</label>
+          <textarea id="eval_bad" rows="3" placeholder="아쉬웠던 부분을 솔직하게 작성해 주세요"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="eval_improve">원인 분석 및 개선 방안</label>
+          <textarea id="eval_improve" rows="3" placeholder="원인과 개선 방향을 작성해 주세요"></textarea>
+        </div>
+      </section>
+
+      <!-- 6. 차주 계획 -->
+      <section class="card">
+        <h3 class="card-title">5. 차주 계획</h3>
+        <div class="table-wrapper">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th style="width:60px">요일</th>
+                <th>주요 일정</th>
+                <th>대상 기관</th>
+                <th>목표</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">월</td><td><input type="text" id="plan_mon_schedule"></td><td><input type="text" id="plan_mon_inst"></td><td><input type="text" id="plan_mon_goal"></td></tr>
+              <tr><td class="center">화</td><td><input type="text" id="plan_tue_schedule"></td><td><input type="text" id="plan_tue_inst"></td><td><input type="text" id="plan_tue_goal"></td></tr>
+              <tr><td class="center">수</td><td><input type="text" id="plan_wed_schedule"></td><td><input type="text" id="plan_wed_inst"></td><td><input type="text" id="plan_wed_goal"></td></tr>
+              <tr><td class="center">목</td><td><input type="text" id="plan_thu_schedule"></td><td><input type="text" id="plan_thu_inst"></td><td><input type="text" id="plan_thu_goal"></td></tr>
+              <tr><td class="center">금</td><td><input type="text" id="plan_fri_schedule"></td><td><input type="text" id="plan_fri_inst"></td><td><input type="text" id="plan_fri_goal"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="section-subtitle" style="margin-top:20px">차주 중점 목표</h4>
+        <div class="form-group">
+          <input type="text" id="nextGoal1" placeholder="1. 중점 목표를 입력하세요">
+        </div>
+        <div class="form-group">
+          <input type="text" id="nextGoal2" placeholder="2. 중점 목표를 입력하세요">
+        </div>
+        <div class="form-group">
+          <input type="text" id="nextGoal3" placeholder="3. 중점 목표를 입력하세요">
+        </div>
+      </section>
+
+      <!-- 7. 이슈 및 지원 요청 -->
+      <section class="card">
+        <h3 class="card-title">6. 이슈 및 지원 요청</h3>
+        <div class="form-group">
+          <label for="issues">현재 이슈</label>
+          <textarea id="issues" rows="3" placeholder="현재 겪고 있는 이슈를 작성해 주세요"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="supportNeeded">필요 지원 사항</label>
+          <textarea id="supportNeeded" rows="3" placeholder="팀장/회사의 지원이 필요한 사항을 작성해 주세요"></textarea>
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <div class="submit-section">
+        <button type="submit" class="btn-submit" id="submitBtn">주간보고 제출</button>
+        <p class="submit-note">제출 후 Google Sheets에 자동 저장됩니다.</p>
+      </div>
+
+    </form>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display:none">
+      <div class="modal-content">
+        <div class="modal-icon">&#10004;</div>
+        <h3>제출 완료</h3>
+        <p>주간보고가 성공적으로 제출되었습니다.</p>
+        <button onclick="closeModal()" class="btn-submit">확인</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Schroders Investment Management | Sales Team Weekly Report System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
